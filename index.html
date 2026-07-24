@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal — Read Your Digital Wellbeing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LEFT PANEL -->
+  <aside class="hero">
+    <div class="hero__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Signal</span>
+      </div>
+
+      <h1 class="hero__title">Your habits<br>are broadcasting.<br><em>Let's read them.</em></h1>
+
+      <p class="hero__copy">
+        Screen time, sleep, stress, study load — they all leave a trace.
+        Answer a short set of questions and a model trained on student
+        wellbeing data will tune in and reflect back a mental health signal.
+      </p>
+
+      <!-- Signature dial illustration -->
+      <div class="dial" id="heroDial" aria-hidden="true">
+        <svg viewBox="0 0 220 220" class="dial__svg">
+          <circle cx="110" cy="110" r="92" class="dial__track"/>
+          <path id="dialArc" class="dial__arc" d=""/>
+          <circle cx="110" cy="110" r="60" class="dial__face"/>
+          <line id="dialNeedle" x1="110" y1="110" x2="110" y2="55" class="dial__needle"/>
+          <circle cx="110" cy="110" r="6" class="dial__hub"/>
+        </svg>
+        <div class="dial__readout">
+          <span id="dialValue" class="dial__value">—</span>
+          <span class="dial__unit">/ 10</span>
+        </div>
+      </div>
+
+      <ul class="legend">
+        <li><span class="dot dot--strained"></span> 0–3 Strained</li>
+        <li><span class="dot dot--steady"></span> 4–5 Steady</li>
+        <li><span class="dot dot--balanced"></span> 6–7 Balanced</li>
+        <li><span class="dot dot--thriving"></span> 8–10 Thriving</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL -->
+  <main class="panel">
+    <form id="signalForm" class="card" novalidate>
+
+      <!-- SECTION 01 -->
+      <section class="section" data-section="01">
+        <header class="section__head">
+          <span class="section__num">01</span>
+          <h2 class="section__title">Who's tuning in</h2>
+        </header>
+        <div class="grid grid--3">
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" value="22" required>
+            <span class="hint">10–100</span>
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <div class="segmented" data-name="gender">
+              <button type="button" class="segmented__opt is-active" data-value="Male">Male</button>
+              <button type="button" class="segmented__opt" data-value="Female">Female</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input type="text" id="country" name="country" placeholder="e.g. India" value="India" required>
+            <span class="hint">Not listed? Type it anyway</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 -->
+      <section class="section" data-section="02">
+        <header class="section__head">
+          <span class="section__num">02</span>
+          <h2 class="section__title">Academic &amp; digital habits</h2>
+        </header>
+        <div class="grid grid--2">
+          <div class="field">
+            <label>Academic level</label>
+            <div class="segmented" data-name="academic_level">
+              <button type="button" class="segmented__opt" data-value="High School">High School</button>
+              <button type="button" class="segmented__opt is-active" data-value="Graduate">Graduate</button>
+              <button type="button" class="segmented__opt" data-value="Undergraduate">Undergraduate</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="platform">Most-used platform</label>
+            <select id="platform" name="most_used_platform">
+              <option>YouTube</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>WhatsApp</option>
+              <option>Facebook</option>
+              <option>Snapchat</option>
+              <option>Twitter</option>
+              <option>LinkedIn</option>
+              <option>WeChat</option>
+              <option>LINE</option>
+              <option>KakaoTalk</option>
+              <option>VKontakte</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid--2">
+          <div class="field">
+            <label>Primary purpose</label>
+            <div class="segmented" data-name="purpose_of_use">
+              <button type="button" class="segmented__opt" data-value="Networking">Networking</button>
+              <button type="button" class="segmented__opt" data-value="Education">Education</button>
+              <button type="button" class="segmented__opt is-active" data-value="Entertainment">Entertainment</button>
+              <button type="button" class="segmented__opt" data-value="News">News</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="usage">Avg. daily screen time <span class="unit">hrs</span></label>
+            <input type="number" id="usage" name="avg_daily_usage_hours" min="0" max="24" step="0.1" value="2" required>
+          </div>
+        </div>
+        <div class="grid grid--1">
+          <div class="field field--slider">
+            <label for="unlocks">Daily phone unlocks <span id="unlocksVal" class="unit-live">50</span></label>
+            <input type="range" id="unlocks" name="daily_unlocks" min="0" max="200" value="50">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 -->
+      <section class="section" data-section="03">
+        <header class="section__head">
+          <span class="section__num">03</span>
+          <h2 class="section__title">Lifestyle &amp; stress</h2>
+        </header>
+        <div class="grid grid--3">
+          <div class="field">
+            <label for="study">Study hours / day</label>
+            <input type="number" id="study" name="study_hours" min="0" max="24" step="0.1" value="2" required>
+          </div>
+          <div class="field">
+            <label for="activity">Physical activity / day</label>
+            <input type="number" id="activity" name="physical_activity_hours" min="0" max="24" step="0.1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="sleep">Sleep / night</label>
+            <input type="number" id="sleep" name="sleep_hours_per_night" min="0" max="24" step="0.1" value="6" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Perceived stress level</label>
+          <div class="segmented segmented--wide" data-name="stress_level">
+            <button type="button" class="segmented__opt" data-value="Low">Low</button>
+            <button type="button" class="segmented__opt is-active" data-value="Medium">Medium</button>
+            <button type="button" class="segmented__opt" data-value="High">High</button>
+            <button type="button" class="segmented__opt" data-value="Very High">Very High</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="submit-row">
+        <p id="formError" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-label">Read my signal</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+
+    <!-- RESULT OVERLAY -->
+    <div class="result" id="result" hidden>
+      <button class="result__close" id="resultClose" aria-label="Close result">×</button>
+      <div class="result__dial">
+        <svg viewBox="0 0 220 220" class="dial__svg">
+          <circle cx="110" cy="110" r="92" class="dial__track"/>
+          <path id="resultArc" class="dial__arc" d=""/>
+          <circle cx="110" cy="110" r="60" class="dial__face"/>
+          <line id="resultNeedle" x1="110" y1="110" x2="110" y2="55" class="dial__needle"/>
+          <circle cx="110" cy="110" r="6" class="dial__hub"/>
+        </svg>
+        <div class="dial__readout">
+          <span id="resultValue" class="dial__value">—</span>
+          <span class="dial__unit">/ 10</span>
+        </div>
+      </div>
+      <p class="result__zone" id="resultZone">—</p>
+      <p class="result__copy" id="resultCopy">—</p>
+
+      <div class="result__stats" id="resultStats"></div>
+
+      <button type="button" class="btn-secondary" id="resultAgain">Read again</button>
+    </div>
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
